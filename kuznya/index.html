@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>КУЗНЯ — фитнес-клуб в Гданьске</title>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f1efe8;--ink:#111;--acc:#d4ff2a;--hot:#ff4d1c}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.6 Rubik,sans-serif}
+h1,h2,h3{font-family:Oswald,sans-serif;text-transform:uppercase;line-height:1.02}
+h1{font-size:clamp(64px,13vw,190px)}
+h2{font-size:clamp(44px,7vw,96px);margin-bottom:34px}
+h3{font-size:26px}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1220px;margin:auto;padding:0 20px}
+section{padding:90px 0}
+header{position:sticky;top:0;z-index:9;background:var(--bg);border-bottom:3px solid var(--ink)}
+nav{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:14px 20px}
+.logo{font:700 30px Oswald}.logo i{color:var(--hot);font-style:normal}
+nav ul{display:flex;gap:28px;list-style:none;font-weight:500}
+.btn{display:inline-block;background:var(--acc);border:3px solid var(--ink);box-shadow:5px 5px 0 var(--ink);padding:13px 24px;font:700 15px Rubik;text-transform:uppercase;cursor:pointer;transition:.12s;color:var(--ink)}
+.btn:hover{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--ink)}
+.hero{display:grid;grid-template-columns:1.15fr 1fr;border-bottom:3px solid var(--ink)}
+.hero>div{padding:60px 20px 60px max(20px,calc((100vw - 1220px)/2))}
+.hero h1 span{display:inline-block;background:var(--acc);padding:.06em .1em 0;margin-top:.1em}
+section{scroll-margin-top:70px}
+.hero p{max-width:440px;font-size:18px;margin:26px 0 34px}
+.hero img{width:100%;height:100%;min-height:520px;object-fit:cover;filter:grayscale(1) contrast(1.15);border-left:3px solid var(--ink)}
+.marquee{background:var(--ink);color:var(--acc);overflow:hidden;white-space:nowrap;font:700 28px Oswald;padding:14px 0;border-bottom:3px solid var(--ink)}
+.marquee div{display:inline-block;animation:run 22s linear infinite}
+@keyframes run{to{transform:translateX(-50%)}}
+.zones{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.zone{border:3px solid var(--ink);background:#fff;box-shadow:8px 8px 0 var(--ink)}
+.zone img{width:100%;height:300px;object-fit:cover;display:block;border-bottom:3px solid var(--ink);filter:grayscale(1);transition:.35s}
+.zone:hover img{filter:none}
+.zone div{padding:22px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}
+.chip{border:3px solid var(--ink);background:#fff;padding:9px 18px;font:500 15px Rubik;cursor:pointer}
+.chip.on{background:var(--ink);color:var(--acc)}
+.list{border-top:3px solid var(--ink);margin-top:22px}
+.cls{display:grid;grid-template-columns:110px 1.4fr 1fr 150px 170px;gap:16px;align-items:center;padding:18px 8px;border-bottom:3px solid var(--ink)}
+.cls time{font:700 34px Oswald}
+.cls small{display:block;color:#555}
+.cls .btn{box-shadow:3px 3px 0 var(--ink);padding:9px 14px;font-size:13px}
+.cls .btn.done{background:var(--ink);color:var(--acc)}
+.cls .btn:disabled{background:#ccc;cursor:default;transform:none}
+.price{background:var(--ink);color:var(--bg)}
+.switch{display:inline-flex;border:3px solid var(--acc);margin-bottom:36px}
+.switch button{background:none;border:0;color:var(--bg);padding:12px 24px;font:700 14px Rubik;cursor:pointer;text-transform:uppercase}
+.switch button.on{background:var(--acc);color:var(--ink)}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.plan{border:3px solid var(--bg);padding:32px;display:flex;flex-direction:column}
+.plan.top{background:var(--acc);color:var(--ink);border-color:var(--acc)}
+.plan b{font:700 62px Oswald;margin:14px 0 0}
+.plan ul{list-style:none;margin:22px 0 28px;flex:1}
+.plan li{padding:8px 0;border-bottom:1px dashed currentColor}
+.plan .btn{text-align:center}
+.coach{display:grid;grid-template-columns:1fr 1fr;border:3px solid var(--ink);background:var(--hot)}
+.coach img{width:100%;height:100%;min-height:380px;object-fit:cover;border-right:3px solid var(--ink)}
+.coach div{padding:44px}
+.coach p{margin:18px 0 28px;font-size:18px}
+footer{border-top:3px solid var(--ink);padding:48px 0;background:var(--acc)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,160%);background:var(--ink);color:var(--acc);padding:16px 26px;font-weight:500;transition:.35s;visibility:hidden;z-index:20;width:max-content;max-width:92vw}
+.toast.on{transform:translate(-50%,0);visibility:visible}
+@media(max-width:900px){nav ul{display:none}.hero,.zones,.plans,.coach{grid-template-columns:1fr}.hero img{min-height:320px;border-left:0}.coach img{border-right:0}.cls{grid-template-columns:90px 1fr;row-gap:6px}section{padding:64px 0}}
+</style>
+</head>
+<body>
+<header><nav>
+  <a class="logo" href="#top">КУЗНЯ<i>.</i></a>
+  <ul><li><a href="#zones">Залы</a></li><li><a href="#schedule">Расписание</a></li><li><a href="#price">Абонементы</a></li><li><a href="#contacts">Контакты</a></li></ul>
+  <a class="btn" href="#schedule">Пробное занятие</a>
+</nav></header>
+
+<div class="hero" id="top">
+  <div>
+    <h1>Куй<br><span>себя</span></h1>
+    <p>1 400 м² железа, ринг и групповые тренировки в Гданьске, Вжещ. Открыто круглосуточно. Первое занятие бесплатно.</p>
+    <a class="btn" href="#schedule">Записаться бесплатно</a>
+  </div>
+  <img src="https://images.unsplash.com/photo-1526506118085-60ce8714f8c5?auto=format&fit=crop&w=1200&q=75" alt="Атлет на тренировке">
+</div>
+<div class="marquee" aria-hidden="true"><div id="mq"></div></div>
+
+<section id="zones"><div class="wrap">
+  <h2>Три зала</h2>
+  <div class="zones">
+    <article class="zone"><img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=800&q=75" alt="Штанга"><div><h3>Железо</h3><p>8 силовых рам, гантели до 60 кг, помосты для тяжёлой атлетики.</p></div></article>
+    <article class="zone"><img src="https://images.unsplash.com/photo-1599058917212-d750089bc07e?auto=format&fit=crop&w=800&q=75" alt="Функциональная тренировка с канатами"><div><h3>Функционал</h3><p>Канаты, сани, гребля и аирбайки. Кроссфит и интервалы.</p></div></article>
+    <article class="zone"><img src="https://images.unsplash.com/photo-1574680096145-d05b474e2155?auto=format&fit=crop&w=800&q=75" alt="Девушка поднимает штангу"><div><h3>Группы</h3><p>Малые группы до 14 человек. Тренер следит за техникой каждого.</p></div></article>
+  </div>
+</div></section>
+
+<section id="schedule" style="padding-top:0"><div class="wrap">
+  <h2>Расписание</h2>
+  <div class="bar" id="days"></div>
+  <div class="bar" id="types"></div>
+  <div class="list" id="list"></div>
+</div></section>
+
+<section class="price" id="price"><div class="wrap">
+  <h2>Абонементы</h2>
+  <div class="switch" id="sw"><button class="on" data-y="0">Помесячно</button><button data-y="1">За год −20%</button></div>
+  <div class="plans" id="plans"></div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="coach">
+    <img src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?auto=format&fit=crop&w=1000&q=75" alt="Тренер помогает на занятии">
+    <div><h2 style="margin:0">Первый раз в зале?</h2><p>На вводной тренировке покажем технику, подберём веса и составим план на первый месяц. Без осуждения и без навязывания услуг.</p><a class="btn" href="#schedule">Выбрать время</a></div>
+  </div>
+</div></section>
+
+<footer id="contacts"><div class="wrap">
+  <h3>КУЗНЯ</h3>
+  <p>al. Stalowa 5, 80-257 Gdańsk · +48 58 000 73 90<br>Клуб открыт 24/7 · Администратор на месте с 7:00 до 22:00<br>© 2026</p>
+</div></footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const $=s=>document.querySelector(s);
+$('#mq').textContent='СИЛА ✦ БОКС ✦ КРОССФИТ ✦ МОБИЛЬНОСТЬ ✦ 24/7 ✦ '.repeat(8);
+const days=["Пн","Вт","Ср","Чт","Пт","Сб"];
+const base=[["07:00","Подъём","Сила","Камил Новак",14],["09:30","Мобильность","Мобильность","Ольга Лис",14],["12:00","Интервалы 30","Кроссфит","Дарья Мороз",12],["17:30","Техника удара","Бокс","Игорь Савчук",10],["19:00","Тяжёлый день","Сила","Камил Новак",12],["20:30","WOD","Кроссфит","Дарья Мороз",14]];
+let day=0,type="Все";const mine=new Set();
+const left=i=>{const v=(day*7+i*5+3)%11;return v<2?0:v};
+function chips(box,items,cur,set){
+  box.innerHTML=items.map((t,i)=>`<button class="chip ${i===cur?'on':''}" data-i="${i}">${t}</button>`).join('');
+  box.onclick=e=>{if(e.target.dataset.i!==undefined){set(+e.target.dataset.i);render()}};
+}
+const types=["Все","Сила","Бокс","Кроссфит","Мобильность"];
+function render(){
+  chips($('#days'),days,day,i=>day=i);
+  chips($('#types'),types,types.indexOf(type),i=>type=types[i]);
+  const rows=base.map((c,i)=>({c,i})).filter(({c,i})=>(type==="Все"||c[2]===type)&&(i+day)%5!==4);
+  $('#list').innerHTML=rows.length?rows.map(({c,i})=>{
+    const id=day+'-'+i,booked=mine.has(id),n=left(i)-(booked?1:0);
+    return `<div class="cls"><time>${c[0]}</time><div><h3>${c[1]}</h3><small>${c[2]} · 55 мин</small></div><div>${c[3]}</div><div>${left(i)?`Мест: <b>${n}</b> из ${c[4]}`:'<b>Мест нет</b>'}</div><button class="btn ${booked?'done':''}" data-id="${id}" data-n="${c[1]}" ${left(i)?'':'disabled'}>${booked?'Вы записаны ✓':'Записаться'}</button></div>`
+  }).join(''):'<p style="padding:30px 8px">В этот день таких занятий нет — выберите другой.</p>';
+}
+let tm;
+function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('on');clearTimeout(tm);tm=setTimeout(()=>el.classList.remove('on'),3200)}
+$('#list').onclick=e=>{const id=e.target.dataset.id;if(!id)return;
+  if(mine.has(id)){mine.delete(id);toast('Запись отменена')}else{mine.add(id);toast(`Вы записаны: ${e.target.dataset.n}, ${days[day]}`)}render()};
+const plans=[["Старт",39,["Тренажёрный зал","Доступ с 7 до 16","Вводная тренировка"]],["Кузнец",55,["Все залы 24/7","Групповые без ограничений","Заморозка 14 дней"]],["Мастер",115,["Всё из «Кузнеца»","4 персональные тренировки","Разбор питания"]]];
+function price(y){
+  $('#plans').innerHTML=plans.map((p,i)=>`<div class="plan ${i===1?'top':''}"><h3>${p[0]}${i===1?' ★':''}</h3><b>$${y?Math.round(p[1]*.8):p[1]}</b><span>в месяц${y?', оплата за год':''}</span><ul>${p[2].map(x=>`<li>${x}</li>`).join('')}</ul><button class="btn" data-p="${p[0]}">Выбрать</button></div>`).join('');
+}
+$('#sw').onclick=e=>{if(e.target.dataset.y===undefined)return;[...$('#sw').children].forEach(b=>b.classList.toggle('on',b===e.target));price(+e.target.dataset.y)};
+$('#plans').onclick=e=>{if(e.target.dataset.p)toast(`Абонемент «${e.target.dataset.p}» выбран — оформим на ресепшене`)};
+render();price(0);
+</script>
+</body>
+</html>
