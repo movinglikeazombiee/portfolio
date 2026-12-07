@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GLOSSWERK — детейлінг-студія у Вроцлаві</title>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#07090d;--card:#10141c;--text:#eef3fa;--mute:#8691a5;--acc:#22d3ee;--line:#1f2735}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font:400 16px/1.65 Inter,sans-serif}
+h1,h2,h3,.num{font-family:Unbounded,sans-serif;line-height:1.1}
+h1{font-size:clamp(36px,6.4vw,86px);font-weight:800;text-transform:uppercase}
+h2{font-size:clamp(28px,3.8vw,48px);font-weight:600;margin-bottom:14px}
+h3{font-size:19px;font-weight:600}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1200px;margin:auto;padding:0 22px}
+section{padding:100px 0;scroll-margin-top:20px}
+.grad{background:linear-gradient(95deg,#22d3ee,#818cf8);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--mute);max-width:560px;margin-bottom:44px}
+header{position:sticky;top:0;z-index:9;background:#07090dd9;backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 22px;max-width:1200px;margin:auto}
+.logo{font:800 18px Unbounded;letter-spacing:.06em}.logo b{color:var(--acc)}
+nav ul{display:flex;gap:30px;list-style:none;font-size:14px;color:var(--mute)}
+.btn{display:inline-block;background:var(--acc);color:#04141a;border:0;border-radius:99px;padding:14px 28px;font:600 14px Inter;cursor:pointer;transition:.2s}
+.btn:hover{box-shadow:0 0 32px #22d3ee88;transform:translateY(-2px)}
+.btn.ghost{background:none;color:var(--text);border:1px solid var(--line)}
+.hero{min-height:88vh;display:flex;align-items:center;background:linear-gradient(90deg,#07090d 20%,#07090d22 70%),url("https://images.unsplash.com/photo-1567808291548-fc3ee04dbcf0?auto=format&fit=crop&w=2000&q=75") center/cover}
+.hero p{max-width:440px;color:#b9c3d4;margin:24px 0 34px}
+.row{display:flex;gap:14px;flex-wrap:wrap}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);border-block:1px solid var(--line)}
+.facts div{padding:30px;text-align:center}
+.num{font-size:36px;font-weight:600;display:block}
+.facts span{color:var(--mute);font-size:13px}
+.compare{position:relative;aspect-ratio:16/9;border-radius:22px;overflow:hidden;border:1px solid var(--line);user-select:none}
+.compare img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.before{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--p,50%)) 0 0)}
+.before img{filter:saturate(.45) brightness(.8) contrast(.78) sepia(.28) blur(.7px)}
+.before::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 25% 65%,#b7a58a55,transparent 40%),radial-gradient(circle at 70% 40%,#c9bfae33,transparent 35%),repeating-linear-gradient(112deg,transparent 0 23px,#fff1 23px 24px)}
+.handle{position:absolute;top:0;bottom:0;left:var(--p,50%);width:2px;background:var(--acc);pointer-events:none}
+.handle::after{content:"‹ ›";position:absolute;top:50%;left:-23px;width:48px;height:48px;border-radius:50%;background:var(--acc);color:#04141a;display:grid;place-items:center;font-weight:700;margin-top:-24px}
+.compare input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize}
+.tag{position:absolute;bottom:16px;padding:6px 14px;border-radius:99px;background:#000b;font-size:12px;letter-spacing:.1em;z-index:2}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;transition:.3s}
+.card:hover{border-color:var(--acc);transform:translateY(-6px)}
+.card img{width:100%;height:220px;object-fit:cover;display:block}
+.card div{padding:24px}.card p{color:var(--mute);font-size:14px;margin:10px 0 16px}
+.card b{color:var(--acc)}
+.calc{display:grid;grid-template-columns:1.5fr 1fr;gap:24px;align-items:start}
+.box{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:30px}
+.seg{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 30px}
+.seg button{flex:1;min-width:110px;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:12px;padding:14px;cursor:pointer;font:500 14px Inter}
+.seg button.on{border-color:var(--acc);background:#22d3ee1c}
+.opt{display:flex;align-items:center;gap:14px;padding:15px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.opt input{width:20px;height:20px;accent-color:var(--acc)}
+.opt span{flex:1}.opt small{display:block;color:var(--mute)}
+.sum{position:sticky;top:96px}
+.sum .num{font-size:46px;margin:8px 0}
+.sum p{color:var(--mute);font-size:14px;margin-bottom:18px}
+input.f{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:12px;color:var(--text);padding:14px;margin-bottom:10px;font:400 15px Inter}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;counter-reset:s}
+.steps div{border-top:2px solid var(--line);padding-top:20px;counter-increment:s}
+.steps div::before{content:"0" counter(s);font:800 30px Unbounded;color:var(--acc)}
+.steps p{color:var(--mute);font-size:14px}
+footer{border-top:1px solid var(--line);padding:50px 0;color:var(--mute);font-size:14px}
+@media(max-width:860px){nav ul{display:none}.grid3,.calc{grid-template-columns:1fr}.facts,.steps{grid-template-columns:1fr 1fr}.sum{position:static}.compare{aspect-ratio:4/3}section{padding:70px 0}}
+</style>
+</head>
+<body>
+<header><nav>
+  <a class="logo" href="#top">GLOSS<b>WERK</b></a>
+  <ul><li><a href="#result">До і після</a></li><li><a href="#services">Послуги</a></li><li><a href="#calc">Калькулятор</a></li><li><a href="#contacts">Контакти</a></li></ul>
+  <a class="btn" href="#calc">Розрахувати</a>
+</nav></header>
+
+<div class="hero" id="top"><div class="wrap" style="width:100%">
+  <h1>Блиск,<br>який <span class="grad">тримається</span></h1>
+  <p>Полірування, керамічні покриття та хімчистка салону у Вроцлаві. Фіксуємо ціну до початку робіт.</p>
+  <div class="row"><a class="btn" href="#calc">Дізнатися ціну за хвилину</a><a class="btn ghost" href="#result">Дивитися результат</a></div>
+</div></div>
+
+<div class="facts">
+  <div><span class="num">1 840+</span><span>автомобілів з 2020 року</span></div>
+  <div><span class="num">36 міс</span><span>гарантія на кераміку</span></div>
+  <div><span class="num">4,9</span><span>середня оцінка клієнтів</span></div>
+  <div><span class="num">3</span><span>бокси з чистою зоною</span></div>
+</div>
+
+<section id="result"><div class="wrap">
+  <h2>Потягніть і <span class="grad">порівняйте</span></h2>
+  <p class="lead">Двоетапне полірування прибирає павутинку подряпин і повертає глибину кольору.</p>
+  <div class="compare" id="cmp">
+    <img src="https://images.unsplash.com/photo-1485291571150-772bcfc10da5?auto=format&fit=crop&w=1600&q=80" alt="Автомобіль після полірування">
+    <div class="before"><img src="https://images.unsplash.com/photo-1485291571150-772bcfc10da5?auto=format&fit=crop&w=1600&q=80" alt="Автомобіль до полірування"></div>
+    <span class="tag" style="left:16px">ДО</span><span class="tag" style="right:16px">ПІСЛЯ</span>
+    <div class="handle"></div>
+    <input type="range" min="0" max="100" value="50" aria-label="Порівняти до і після" oninput="this.parentNode.style.setProperty('--p',this.value+'%')">
+  </div>
+</div></section>
+
+<section id="services" style="padding-top:0"><div class="wrap">
+  <h2>Що ми робимо</h2>
+  <p class="lead">Професійна хімія, вимірювання товщини лаку перед кожним поліруванням і фотозвіт за етапами.</p>
+  <div class="grid3">
+    <article class="card"><img src="https://images.unsplash.com/photo-1780558852670-3f49298ecc1f?auto=format&fit=crop&w=800&q=75" alt="Полірування капота"><div><h3>Полірування кузова</h3><p>Прибираємо подряпини, голограми та сліди мийок.</p><b>від $225</b></div></article>
+    <article class="card"><img src="https://images.unsplash.com/photo-1761312834150-4beefff097a7?auto=format&fit=crop&w=800&q=75" alt="Машина в піні"><div><h3>Кераміка</h3><p>Гідрофоб і захист від реагентів на польській зимовій дорозі.</p><b>від $400</b></div></article>
+    <article class="card"><img src="https://images.unsplash.com/photo-1771491237218-cbd4a707497e?auto=format&fit=crop&w=800&q=75" alt="Чищення салону"><div><h3>Хімчистка салону</h3><p>Шкіра, тканина, стеля та видалення запахів.</p><b>від $140</b></div></article>
+  </div>
+</div></section>
+
+<section id="calc" style="padding-top:0"><div class="wrap">
+  <h2>Зберіть свій <span class="grad">пакет</span></h2>
+  <p class="lead">Позначте потрібне — ціна й термін порахуються одразу. Від трьох послуг знижка 10%.</p>
+  <div class="calc">
+    <div class="box">
+      <h3>Клас автомобіля</h3>
+      <div class="seg" id="cls">
+        <button data-k="1" class="on">Хетчбек</button><button data-k="1.2">Седан</button><button data-k="1.4">Кросовер</button><button data-k="1.65">Позашляховик</button>
+      </div>
+      <h3>Послуги</h3>
+      <div id="opts"></div>
+    </div>
+    <div class="box sum">
+      <p style="margin:0">Попередня ціна</p>
+      <span class="num grad" id="price">$0</span>
+      <p id="info"></p>
+      <form id="form">
+        <input class="f" id="name" placeholder="Ваше ім'я" required>
+        <input class="f" type="tel" placeholder="Телефон" required>
+        <button class="btn" style="width:100%">Записатися</button>
+        <p id="msg" role="status" style="margin:14px 0 0;color:var(--acc)"></p>
+      </form>
+    </div>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <h2 style="margin-bottom:40px">Як усе відбувається</h2>
+  <div class="steps">
+    <div><h3>Огляд</h3><p>Заміряємо лак і погоджуємо обсяг робіт. Безкоштовно, 20 хвилин.</p></div>
+    <div><h3>Мийка</h3><p>Деконтамінація: бітум, металевий пил, наліт.</p></div>
+    <div><h3>Робота</h3><p>Надсилаємо фото кожного етапу в месенджер.</p></div>
+    <div><h3>Видача</h3><p>Перевіряємо разом під інспекційним світлом.</p></div>
+  </div>
+</div></section>
+
+<footer id="contacts"><div class="wrap">
+  <p style="color:var(--text)" class="logo">GLOSS<b>WERK</b></p>
+  <p>ul. Szlifierska 21, 53-012 Wrocław · +48 71 000 28 64<br>Пн–Сб 8:00–19:00 · Підмінне авто надаємо, якщо роботи тривають від двох днів</p>
+  <p style="margin-top:20px">© 2026 GLOSSWERK</p>
+</div></footer>
+
+<script>
+const S=[["Двоетапне полірування","Подряпини та голограми",225,1],["Керамічне покриття","Захист до 36 місяців",400,1],["Хімчистка салону","Включно зі стелею та багажником",140,1],["Антидощ на скло","Усі вікна та дзеркала",55,0],["Відновлення фар","Пара, із захисним лаком",65,0],["Захист дисків","Кераміка на 4 колеса",100,0.5]];
+const $=s=>document.querySelector(s);
+let k=1;
+$('#opts').innerHTML=S.map((s,i)=>`<label class="opt"><input type="checkbox" value="${i}" ${i===0?'checked':''}><span>${s[0]}<small>${s[1]}</small></span><b>$${s[2]}</b></label>`).join('');
+const fmt=n=>'$'+n.toLocaleString('en-US');
+function calc(){
+  const on=[...document.querySelectorAll('#opts input:checked')].map(i=>S[i.value]);
+  let total=on.reduce((a,s)=>a+s[2]*k,0);
+  const disc=on.length>=3;if(disc)total*=.9;
+  const days=on.length?Math.max(1,Math.ceil(on.reduce((a,s)=>a+s[3],0))):0;
+  $('#price').textContent=fmt(Math.round(total/5)*5);
+  $('#info').textContent=on.length?`Послуг: ${on.length} · термін: ${days} дн.${disc?' · знижку 10% враховано':''}`:'Оберіть хоча б одну послугу';
+}
+$('#opts').onchange=calc;
+$('#cls').onclick=e=>{if(!e.target.dataset.k)return;k=+e.target.dataset.k;[...$('#cls').children].forEach(b=>b.classList.toggle('on',b===e.target));calc()};
+$('#form').onsubmit=e=>{e.preventDefault();$('#msg').textContent=document.querySelector('#opts input:checked')?`Дякуємо, ${$('#name').value}! Зателефонуємо протягом години в робочий час.`:'Спочатку оберіть послугу.'};
+calc();
+</script>
+</body>
+</html>
