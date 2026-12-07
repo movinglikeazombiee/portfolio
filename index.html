@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Данил — веб-дизайн и разработка сайтов</title>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;700&family=Onest:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#101012;--card:#18181c;--text:#f2f1ee;--mute:#9a99a1;--acc:#ff6a3d;--line:#2a2a31}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font:300 17px/1.65 Onest,sans-serif}
+h1,h2,h3{font-family:Unbounded,sans-serif;line-height:1.15}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1160px;margin:auto;padding:0 22px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:26px 0}
+nav b{font:700 18px Unbounded}
+.btn{display:inline-block;background:var(--acc);color:#1a0903;padding:14px 28px;border-radius:99px;font-weight:600;font-size:15px;transition:.2s}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.1)}
+.hero{padding:90px 0 100px}
+h1{font-size:clamp(36px,6.5vw,82px);max-width:940px}
+h1 span{color:var(--acc)}
+.hero p{color:var(--mute);max-width:520px;margin:26px 0 34px;font-size:19px}
+h2{font-size:clamp(26px,3.4vw,40px);margin-bottom:34px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.work{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;transition:.3s}
+.work:hover{border-color:var(--acc);transform:translateY(-6px)}
+.pic{height:330px;overflow:hidden}
+.pic img{width:100%;height:100%;object-fit:cover;transition:.6s}
+.work:hover img{transform:scale(1.06)}
+.info{padding:26px}
+.info small{color:var(--acc);font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+.info h3{font-size:22px;margin:8px 0}
+.info p{color:var(--mute);font-size:15px}
+.services{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:0}
+.services div{border-top:1px solid var(--line);padding-top:22px}
+.services p{color:var(--mute);font-size:15px;margin-top:10px}
+.services h3{font-size:18px}
+section{padding:0 0 110px}
+.cta{background:var(--acc);color:#1a0903;border-radius:28px;padding:64px 40px;text-align:center}
+.cta h2{margin-bottom:14px}
+.cta .btn{background:#101012;color:#fff;margin-top:24px}
+footer{padding:0 0 40px;color:var(--mute);font-size:14px}
+@media(max-width:820px){.grid,.services{grid-template-columns:1fr}.pic{height:240px}.hero{padding:50px 0 70px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav><b>ДАНИЛ</b><a class="btn" href="https://t.me/icetruckkillerd" target="_blank" rel="noopener">Написать в Telegram</a></nav>
+
+  <header class="hero">
+    <h1>Сайты, на которых <span>хочется оставить заявку</span></h1>
+    <p>Дизайн и разработка лендингов для малого бизнеса: ресторанов, студий, мастерских. Адаптируются под телефон.</p>
+    <a class="btn" href="#works">Смотреть работы</a>
+  </header>
+
+  <section id="works">
+    <h2>Избранные проекты</h2>
+    <div class="grid">
+      <a class="work" href="zhar/index.html">
+        <div class="pic"><img src="https://images.unsplash.com/photo-1670819916552-67698b1c86ae?auto=format&fit=crop&w=1000&q=75" alt=""></div>
+        <div class="info"><small>Ресторан · концепт</small><h3>ЖАР</h3><p>Тёмный журнальный стиль, живые искры, меню по разделам и бронь стола по плану зала.</p></div>
+      </a>
+      <a class="work" href="glosswerk/index.html">
+        <div class="pic"><img src="https://images.unsplash.com/photo-1567808291548-fc3ee04dbcf0?auto=format&fit=crop&w=1000&q=75" alt=""></div>
+        <div class="info"><small>Автодетейлинг · концепт</small><h3>GLOSSWERK</h3><p>Технологичный стиль, сравнение «до и после» и калькулятор стоимости.</p></div>
+      </a>
+      <a class="work" href="kuznya/index.html">
+        <div class="pic"><img src="https://images.unsplash.com/photo-1526506118085-60ce8714f8c5?auto=format&fit=crop&w=1000&q=75" alt=""></div>
+        <div class="info"><small>Фитнес-клуб · концепт</small><h3>КУЗНЯ</h3><p>Дерзкий необрутализм, расписание с фильтрами, запись и переключатель тарифов.</p></div>
+      </a>
+      <a class="work" href="kolca/index.html">
+        <div class="pic"><img src="https://images.unsplash.com/photo-1758977403865-f79e156415b3?auto=format&fit=crop&w=1000&q=75" alt=""></div>
+        <div class="info"><small>Столярная мастерская · концепт</small><h3>Кольца</h3><p>Спокойный минимализм и конструктор стола с чертежом и ценой в реальном времени.</p></div>
+      </a>
+    </div>
+  </section>
+
+  <section>
+    <h2>Что вы получаете</h2>
+    <div class="services">
+      <div><h3>Дизайн под нишу</h3><p>Свой стиль для вашего дела, а не один шаблон на всех.</p></div>
+      <div><h3>Полезные механики</h3><p>Калькуляторы, запись, бронь и конструкторы, которые помогают клиенту решиться.</p></div>
+      <div><h3>Правки по делу</h3><p>Показываю промежуточный результат и дорабатываю по вашим замечаниям.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="cta">
+      <h2>Нужен такой же уровень?</h2>
+      <p>Напишите, чем занимается ваш бизнес — предложу идею сайта.</p>
+      <a class="btn" href="https://t.me/icetruckkillerd" target="_blank" rel="noopener">t.me/icetruckkillerd</a>
+    </div>
+  </section>
+
+  <footer>© 2026 Данил. Концепт-проекты созданы для демонстрации; названия компаний и данные вымышлены.</footer>
+</div>
+</body>
+</html>
