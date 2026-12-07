@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Кільця — столи з масиву, майстерня в Познані</title>
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,300;0,7..72,500;1,7..72,300&family=Onest:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f7f3ec;--ink:#2b241d;--mute:#7d7265;--acc:#8a5a32;--line:#e2d9cb}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:300 17px/1.75 Onest,sans-serif}
+h1,h2,h3{font-family:Literata,serif;font-weight:300;line-height:1.12}
+h1{font-size:clamp(44px,6vw,82px)}
+h2{font-size:clamp(32px,4vw,52px);margin-bottom:22px}
+h3{font-size:22px;font-weight:500}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1160px;margin:auto;padding:0 28px}
+section{padding:120px 0}
+nav{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:26px 28px;max-width:1160px;margin:auto}
+.logo{display:flex;align-items:center;gap:10px;font:500 24px Literata}
+nav ul{display:flex;gap:36px;list-style:none;font-size:15px}
+.btn{display:inline-block;background:var(--ink);color:var(--bg);border:1px solid var(--ink);border-radius:2px;padding:14px 30px;font:400 15px Onest;cursor:pointer;transition:.25s}
+.btn:hover{background:var(--acc);border-color:var(--acc)}
+.hero{display:grid;grid-template-columns:5fr 6fr;gap:56px;align-items:center}
+.hero p{color:var(--mute);margin:28px 0 36px;max-width:400px}
+.hero h1 em{color:var(--acc)}
+.hero img{width:100%;height:620px;object-fit:cover;border-radius:320px 320px 4px 4px}
+.reveal{opacity:0;transform:translateY(30px);transition:.8s}
+.reveal.in{opacity:1;transform:none}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:48px;border-top:1px solid var(--line);padding-top:48px}
+.three p{color:var(--mute);font-size:15px;margin-top:8px}
+.conf{background:#fff;border-block:1px solid var(--line)}
+.studio{display:grid;grid-template-columns:1.5fr 1fr;gap:40px;margin-top:30px}
+.view{background:var(--bg);border-radius:4px;padding:20px;display:flex;align-items:center}
+.view svg{width:100%;height:auto}
+.group{margin-bottom:26px}
+.group>span{display:flex;justify-content:space-between;font-size:14px;color:var(--mute);margin-bottom:8px}
+.opts{display:flex;gap:8px;flex-wrap:wrap}
+.opts button{background:none;border:1px solid var(--line);border-radius:99px;padding:8px 18px;cursor:pointer;font:400 14px Onest;color:var(--ink);display:flex;align-items:center;gap:8px}
+.opts button.on{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.dot{width:16px;height:16px;border-radius:50%}
+input[type=range]{width:100%;accent-color:var(--acc)}
+.total{border-top:1px solid var(--line);padding-top:20px}
+.total b{font:300 46px Literata;display:block}
+.total p{font-size:14px;color:var(--mute);margin-bottom:16px}
+.works{display:grid;grid-template-columns:repeat(12,1fr);gap:22px}
+figure img{width:100%;height:420px;object-fit:cover;display:block;border-radius:3px}
+figure{grid-column:span 5}figure.w{grid-column:span 7}
+figcaption{font-size:14px;color:var(--mute);margin-top:10px}
+.craft{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+.craft img{width:100%;height:480px;object-fit:cover;border-radius:3px}
+ol{list-style:none;margin-top:26px}
+ol li{display:flex;justify-content:space-between;gap:20px;padding:14px 0;border-bottom:1px solid var(--line)}
+ol li span{color:var(--mute);white-space:nowrap}
+footer{background:var(--ink);color:#d8cfc2;padding:80px 0 40px}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:50px}
+footer input,footer textarea{width:100%;background:none;border:0;border-bottom:1px solid #6b5f52;color:#fff;padding:14px 0;font:300 16px Onest;margin-bottom:8px}
+footer .btn{background:var(--bg);color:var(--ink);margin-top:12px}
+@media(max-width:860px){nav ul{display:none}.hero,.three,.studio,.craft,.fgrid{grid-template-columns:1fr}.hero img{height:420px}figure,figure.w{grid-column:span 12}section{padding:76px 0}}
+</style>
+</head>
+<body>
+<nav>
+  <a class="logo" href="#top"><svg width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="#8a5a32" stroke-width="1.4"><circle cx="15" cy="15" r="13.5"/><circle cx="14" cy="15.5" r="8.5"/><circle cx="13" cy="16" r="3.5"/></svg>Кільця</a>
+  <ul><li><a href="#conf">Конструктор</a></li><li><a href="#works">Роботи</a></li><li><a href="#craft">Як робимо</a></li><li><a href="#order">Замовити</a></li></ul>
+  <a class="btn" href="#conf">Зібрати стіл</a>
+</nav>
+
+<div class="wrap hero" id="top">
+  <div>
+    <h1>Стіл, за яким <em>виростуть</em> ваші діти</h1>
+    <p>Робимо меблі з масиву дуба, ясена та горіха в невеликій майстерні під Познанню. Кожен стіл — під ваші розміри.</p>
+    <a class="btn" href="#conf">Розрахувати свій стіл</a>
+  </div>
+  <img src="https://images.unsplash.com/photo-1758977403865-f79e156415b3?auto=format&fit=crop&w=1200&q=80" alt="Дерев'яний обідній стіл зі стільцями">
+</div>
+
+<section><div class="wrap three reveal">
+  <div><h3>Сушимо самі</h3><p>Дошка вилежується та проходить камерне сушіння до 8–10% вологості, щоб стільницю не повело.</p></div>
+  <div><h3>Олія, а не лак</h3><p>Натуральна олія з воском. Подряпину можна прибрати вдома за п'ятнадцять хвилин.</p></div>
+  <div><h3>Гарантія 10 років</h3><p>На клейові шви та підстілля. Раз на рік безкоштовно нагадаємо про догляд.</p></div>
+</div></section>
+
+<section class="conf" id="conf"><div class="wrap">
+  <h2>Конструктор столу</h2>
+  <p style="color:var(--mute)">Змінюйте породу, форму й розмір — креслення та ціна оновлюються одразу.</p>
+  <div class="studio">
+    <div class="view"><svg id="svg" viewBox="0 0 640 430" role="img" aria-label="Попередній перегляд столу"></svg></div>
+    <div>
+      <div class="group"><span>Порода</span><div class="opts" id="wood"></div></div>
+      <div class="group"><span>Форма стільниці</span><div class="opts" id="shape"></div></div>
+      <div class="group"><span>Ніжки</span><div class="opts" id="legs"></div></div>
+      <div class="group"><span>Довжина<strong id="lv"></strong></span><input type="range" id="len" min="120" max="280" step="10" value="180" aria-label="Довжина"></div>
+      <div class="group"><span>Ширина<strong id="wv"></strong></span><input type="range" id="wid" min="70" max="110" step="5" value="90" aria-label="Ширина"></div>
+      <div class="total"><b id="price"></b><p id="info"></p><a class="btn" href="#order" id="send">Надіслати в майстерню</a></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="works"><div class="wrap">
+  <h2>Нещодавні роботи</h2>
+  <div class="works">
+    <figure class="w reveal"><img src="https://images.unsplash.com/photo-1758977403341-0104135995af?auto=format&fit=crop&w=1200&q=75" alt="Стіл на шість персон"><figcaption>Дуб, 220 × 100 см · родина з Познані</figcaption></figure>
+    <figure class="reveal"><img src="https://images.unsplash.com/photo-1516650556972-e9904734f467?auto=format&fit=crop&w=900&q=75" alt="Дерев'яний стіл із рослинами"><figcaption>Ясен, робочий стіл · Варшава</figcaption></figure>
+    <figure class="reveal"><img src="https://images.unsplash.com/photo-1605239435870-67df4c54a0b3?auto=format&fit=crop&w=900&q=75" alt="Круглий столик із чашкою"><figcaption>Горіх, кавовий столик · Вроцлав</figcaption></figure>
+    <figure class="w reveal"><img src="https://images.unsplash.com/photo-1694830470410-2339a679c942?auto=format&fit=crop&w=1200&q=75" alt="Накритий дерев'яний стіл"><figcaption>Дуб із живим краєм · ресторан у Гнєзно</figcaption></figure>
+  </div>
+</div></section>
+
+<section id="craft" style="padding-top:0"><div class="wrap craft">
+  <img class="reveal" src="https://images.unsplash.com/photo-1779031242515-205111711b23?auto=format&fit=crop&w=1000&q=75" alt="Столяр працює в майстерні">
+  <div>
+    <h2>Від дошки до вашої їдальні</h2>
+    <ol>
+      <li>Обговорюємо розміри та надсилаємо ескіз <span>2 дні</span></li>
+      <li>Відбираємо дошки, показуємо фото візерунка <span>1 тиждень</span></li>
+      <li>Склеювання, витримка та шліфування <span>3 тижні</span></li>
+      <li>Три шари олії з сушінням <span>1 тиждень</span></li>
+      <li>Доставка та збирання по всій Польщі <span>2–4 дні</span></li>
+    </ol>
+  </div>
+</div></section>
+
+<footer id="order"><div class="wrap fgrid">
+  <div>
+    <h2>Розкажіть, який стіл потрібен</h2>
+    <p>ul. Jesionowa 12, 62-002 Suchy Las<br>+48 61 000 55 08<br>Майстерню можна відвідати по суботах за записом.</p>
+    <p style="margin-top:40px;font-size:14px">© 2026 Кільця</p>
+  </div>
+  <form id="form">
+    <input id="name" placeholder="Ім'я" required aria-label="Ім'я">
+    <input placeholder="Телефон або e-mail" required aria-label="Телефон або e-mail">
+    <textarea id="text" rows="4" placeholder="Коментар" aria-label="Коментар"></textarea>
+    <button class="btn">Надіслати заявку</button>
+    <p id="msg" role="status" style="margin-top:14px"></p>
+  </form>
+</div></footer>
+
+<script>
+const $=s=>document.querySelector(s);
+const O={
+ wood:[["Дуб","#b98a56","#8f6436",1],["Ясен","#d9bd93","#b09064",.92],["Горіх","#6e4a33","#45291a",1.45]],
+ shape:[["Пряма"],["Заокруглена"],["Овал"]],
+ legs:[["Дерево",0],["Чорна сталь",60],["А-подібні",100]]
+};
+const sel={wood:0,shape:1,legs:0};
+function buttons(k){
+  $('#'+k).innerHTML=O[k].map((o,i)=>`<button type="button" class="${sel[k]===i?'on':''}" data-i="${i}">${k==='wood'?`<i class="dot" style="background:${o[1]}"></i>`:''}${o[0]}</button>`).join('');
+}
+function draw(){
+  Object.keys(O).forEach(buttons);
+  const L=+$('#len').value,W=+$('#wid').value,[name,c,dark,k]=O.wood[sel.wood];
+  const w=L*2,h=W*1.7,x=(640-w)/2,y=40;
+  const rx=[4,36,w/2][sel.shape],ry=[4,36,h/2][sel.shape];
+  const outline=`x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" ry="${ry}"`;
+  let grain='';
+  for(let i=1;i<14;i++){const yy=y+h*i/14;grain+=`<path d="M${x} ${yy} C${x+w*.3} ${yy-9+(i%3)*8},${x+w*.65} ${yy+10-(i%4)*5},${x+w} ${yy-2}" fill="none" stroke="${dark}" stroke-width="${i%3?1:2.4}" opacity=".55"/>`}
+  const base=y+h+50,floor=base+95,leg=sel.legs===1?'#222':dark;
+  const l=x+34,r=x+w-34;
+  const legs=sel.legs===2
+    ?[l,r].map(p=>`<path d="M${p-24} ${floor}L${p} ${base+14}L${p+24} ${floor}" fill="none" stroke="${leg}" stroke-width="11"/>`).join('')
+    :[l,r].map(p=>{const t=sel.legs===1?7:18;return `<rect x="${p-t/2}" y="${base+14}" width="${t}" height="${floor-base-14}" fill="${leg}"/>`}).join('');
+  $('#svg').innerHTML=`<clipPath id="cp"><rect ${outline}/></clipPath>
+   <rect ${outline} fill="${c}"/><g clip-path="url(#cp)">${grain}<ellipse cx="${x+w*.68}" cy="${y+h*.42}" rx="14" ry="6" fill="${dark}" opacity=".7"/></g>
+   <text x="320" y="${y-14}" text-anchor="middle" font-size="15" fill="#7d7265">${L} см</text>
+   <text x="${x-14}" y="${y+h/2}" text-anchor="middle" font-size="15" fill="#7d7265" transform="rotate(-90 ${x-14} ${y+h/2})">${W} см</text>
+   ${legs}<rect x="${x}" y="${base}" width="${w}" height="14" rx="3" fill="${c}"/>
+   <line x1="30" x2="610" y1="${floor}" y2="${floor}" stroke="#d3c8b7"/>`;
+  const price=Math.round((300+L*W/10000*475*k+O.legs[sel.legs][1]+(sel.shape?45:0))/5)*5;
+  $('#lv').textContent=L+' см';$('#wv').textContent=W+' см';
+  $('#price').textContent='$'+price.toLocaleString('en-US');
+  const seats=L<140?4:L<200?6:L<250?8:10;
+  $('#info').textContent=`${name} · місць за столом: ${seats} · термін близько 6 тижнів · доставка включена`;
+}
+Object.keys(O).forEach(k=>$('#'+k).onclick=e=>{const b=e.target.closest('button');if(b){sel[k]=+b.dataset.i;draw()}});
+$('#len').oninput=$('#wid').oninput=draw;
+$('#send').onclick=()=>$('#text').value=`Хочу стіл: ${O.wood[sel.wood][0]}, ${$('#len').value} × ${$('#wid').value} см, форма «${O.shape[sel.shape][0]}», ніжки «${O.legs[sel.legs][0]}», розрахунок ${$('#price').textContent}.`;
+$('#form').onsubmit=e=>{e.preventDefault();$('#msg').textContent=`Дякуємо, ${$('#name').value}! Ескіз надішлемо протягом двох робочих днів.`};
+draw();
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
